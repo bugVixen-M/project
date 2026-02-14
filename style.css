@@ -1,0 +1,255 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #202122;
+            background-color: #f6f6f6;
+        }
+
+        a {
+            color: #0645ad;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            display: grid;
+            grid-template-areas:
+                "header header"
+                "sidebar main"
+                "footer footer";
+            grid-template-columns: 176px 1fr;
+            min-height: 100vh;
+        }
+
+        header {
+            grid-area: header;
+            background-color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #a2a9b1;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .wiki-logo {
+            width: 120px;
+            height: auto;
+        }
+
+        .search-container {
+            flex-grow: 1;
+            max-width: 600px;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 8px 35px 8px 15px;
+            border: 1px solid #a2a9b1;
+            border-radius: 2px;
+            font-size: 14px;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #72777d;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+            padding: 20px 10px;
+            background-color: #f6f6f6;
+            border-right: 1px solid #a2a9b1;
+        }
+
+        .sidebar-section {
+            margin-bottom: 20px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 12px;
+            font-weight: normal;
+            color: #54595d;
+            border-top: 1px solid #a2a9b1;
+            padding-top: 5px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 4px;
+        }
+
+        .sidebar-nav a {
+            font-size: 13px;
+            color: #0645ad;
+        }
+
+        main {
+            grid-area: main;
+            background-color: #fff;
+            padding: 20px 40px;
+        }
+
+        .welcome-banner {
+            border: 1px solid #a2a9b1;
+            padding: 15px 25px;
+            background-color: #f8f9fa;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h1 {
+            font-family: inherit;
+            font-weight: normal;
+            font-size: 24px;
+            border-bottom: none;
+        }
+
+        .stats {
+            text-align: right;
+            font-size: 13px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            border: 1px solid #a2a9b1;
+            background-color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            background-color: #f2f2f2;
+            padding: 5px 15px;
+            border-bottom: 1px solid #a2a9b1;
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .card-body p {
+            margin-bottom: 15px;
+        }
+
+        .featured-img {
+            float: left;
+            margin: 0 15px 10px 0;
+            border: 1px solid #a2a9b1;
+            padding: 3px;
+            max-width: 150px;
+        }
+
+        .card-body ul {
+            list-style-type: square;
+            margin-left: 20px;
+        }
+
+        .card-body li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            grid-area: footer;
+            padding: 40px 20px;
+            background-color: #f6f6f6;
+            border-top: 1px solid #a2a9b1;
+            font-size: 12px;
+            color: #54595d;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .footer-info {
+            line-height: 1.8;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 150px 1fr;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-areas:
+                    "header"
+                    "main"
+                    "footer";
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            header {
+                flex-direction: column;
+                height: auto;
+                gap: 10px;
+            }
+
+            .search-container {
+                margin: 0;
+                width: 100%;
+            }
+
+            main {
+                padding: 15px;
+            }
+        }

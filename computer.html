@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer - Wikipedia</title>
+    <style>
+      
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #202122;
+            background-color: #f6f6f6;
+        }
+
+        a {
+            color: #0645ad;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+       
+        .container {
+            display: grid;
+            grid-template-columns: 176px 1fr;
+            grid-template-rows: auto 1fr auto;
+            min-height: 100vh;
+            background-color: #fff;
+        }
+
+        header {
+            grid-column: 2 / 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #fff;
+            border-bottom: 1px solid #f6f6f6;
+        }
+
+        .search-container {
+            flex-grow: 1;
+            max-width: 500px;
+            margin: 0 40px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #a2a9b1;
+            border-radius: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+        }
+
+
+        aside {
+            grid-row: 1 / 3;
+            padding: 20px;
+            background-color: #f6f6f6;
+            border-right: 1px solid #a2a9b1;
+        }
+
+        aside .logo {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        aside ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        aside ul li {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        aside h3 {
+            font-size: 12px;
+            color: #72777d;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #a2a9b1;
+            padding-bottom: 3px;
+        }
+
+
+        main {
+            grid-column: 2 / 3;
+            padding: 24px 40px 40px 40px;
+        }
+
+        h1 {
+            font-family: 'serif';
+            font-weight: normal;
+            font-size: 30px;
+            border-bottom: 1px solid #a2a9b1;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #54595d;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        h2 {
+            font-family: 'serif';
+            font-weight: normal;
+            font-size: 24px;
+            border-bottom: 1px solid #a2a9b1;
+            margin: 25px 0 10px 0;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin: 20px 0 10px 0;
+        }
+
+
+        .infobox {
+            float: right;
+            width: 280px;
+            background-color: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            margin-left: 20px;
+            margin-bottom: 20px;
+            padding: 10px;
+            font-size: 12px;
+        }
+
+        .infobox table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .infobox th {
+            text-align: left;
+            padding: 5px 0;
+            vertical-align: top;
+            width: 40%;
+        }
+
+        .infobox td {
+            padding: 5px 0;
+        }
+
+        .infobox-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #cedff2;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+
+        .infobox img {
+            display: block;
+            margin: 0 auto 10px auto;
+            max-width: 100%;
+        }
+
+
+        .toc {
+            display: inline-block;
+            background-color: #f8f9fa;
+            border: 1px solid #a2a9b1;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 13px;
+            min-width: 200px;
+        }
+
+        .toc-title {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc ul li {
+            margin-bottom: 4px;
+        }
+
+        .toc ul ul {
+            margin-left: 20px;
+        }
+
+
+        ul {
+            margin-bottom: 15px;
+            margin-left: 25px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+
+        @media (max-width: 1000px) {
+            .infobox {
+                float: none;
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            aside {
+                display: none;
+            }
+
+            header,
+            main {
+                grid-column: 1 / 2;
+            }
+
+            main {
+                padding: 20px;
+            }
+        }
+
+
+        footer {
+            grid-column: 2 / 3;
+            padding: 30px 20px;
+            border-top: 1px solid #a2a9b1;
+            font-size: 12px;
+            color: #54595d;
+        }
+
+        .footer-links {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            margin-right: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <aside>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/80/Wikipedia-logo-v2.svg/100px-Wikipedia-logo-v2.svg.png"
+                        alt="Wikipedia Logo" width="100">
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Main page</a></li>
+                    <li><a href="#">Contents</a></li>
+                    <li><a href="#">Current events</a></li>
+                    <li><a href="#">Random article</a></li>
+                    <li><a href="#">About Wikipedia</a></li>
+                </ul>
+
+                <h3>Featured</h3>
+                <ul>
+                    <li><a href="computer.html">Computer</a></li>
+                    <li><a href="#">Science</a></li>
+                    <li><a href="#">History</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+
+        <header>
+            <div class="search-container">
+                <input type="text" placeholder="Search Wikipedia">
+            </div>
+            <div class="header-right">
+                <a href="#">Create account</a>
+                <a href="#">Log in</a>
+            </div>
+        </header>
+
+  
+        <main>
+            <h1>Computer</h1>
+            <div class="subtitle">From Wikipedia, the free encyclopedia</div>
+
+     
+            <div class="infobox">
+                <div class="infobox-title">Computer</div>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Desktop_computer_clipart_-_Angle_view.svg/250px-Desktop_computer_clipart_-_Angle_view.svg.png"
+                    alt="Computer" width="250">
+                <table>
+                    <tr>
+                        <th>Type</th>
+                        <td>Electronic, digital</td>
+                    </tr>
+                    <tr>
+                        <th>Invented</th>
+                        <td>19th-20th century</td>
+                    </tr>
+                    <tr>
+                        <th>Components</th>
+                        <td>CPU, Memory, Storage, I/O</td>
+                    </tr>
+                </table>
+            </div>
+
+            <p>A <strong>computer</strong> is a machine that can be programmed to carry out sequences of arithmetic or
+                logical operations (computation) automatically. Modern digital electronic computers can perform generic
+                sets of operations known as programs. These programs enable computers to perform a wide range of tasks.
+            </p>
+
+            <p>A "complete" computer including the hardware, the operating system (main software), and peripheral
+                equipment required and used for "full" operation can be referred to as a computer system. This term may
+                as well be used for a group of computers that are connected and work together, in particular, a computer
+                network or computer cluster.</p>
+
+            <!-- TOC -->
+            <div class="toc">
+                <div class="toc-title">Contents</div>
+                <ul>
+                    <li>1 <a href="#history">History</a></li>
+                    <li>2 <a href="#types">Types of computers</a></li>
+                    <li>3 <a href="#components">Components</a></li>
+                    <li>4 <a href="#applications">Applications</a></li>
+                </ul>
+            </div>
+
+            <h2 id="history">History</h2>
+            <p>The history of the modern computer begins with two separate technologies—automated calculation and
+                programmability—but no single device can be identified as the earliest computer, partly because of the
+                inconsistent application of that term.</p>
+            <p>Devices have been used to aid computation for thousands of years, mostly using one-to-one correspondence
+                with fingers. The earliest counting device was probably a form of tally stick.</p>
+
+            <h2 id="types">Types of computers</h2>
+            <ul>
+                <li><strong>Personal computers</strong>: Designed for individual use (e.g., desktops, laptops).</li>
+                <li><strong>Workstations</strong>: High-end personal computers for technical applications.</li>
+                <li><strong>Mainframes</strong>: Large computers used by organizations for bulk data processing.</li>
+                <li><strong>Supercomputers</strong>: Extremely powerful computers specialized for scientific
+                    calculations.</li>
+                <li><strong>Embedded computers</strong>: Integrated into other devices (e.g., cars, appliances).</li>
+            </ul>
+
+            <h2 id="components">Components</h2>
+            <p>A computer consists of several key components that work together to process information:</p>
+            <ul>
+                <li><strong>Central Processing Unit (CPU)</strong>: The "brain" of the computer that executes
+                    instructions.</li>
+                <li><strong>Random Access Memory (RAM)</strong>: Short-term memory for active data.</li>
+                <li><strong>Storage</strong>: Long-term memory (e.g., HDD, SSD) for files and programs.</li>
+                <li><strong>Motherboard</strong>: The main circuit board that connects all components.</li>
+                <li><strong>Input/Output devices</strong>: Interaction tools like keyboards, mice, and monitors.</li>
+            </ul>
+
+            <h2 id="applications">Applications</h2>
+            <p>Computers are used in almost every aspect of modern life, including education, healthcare, business,
+                entertainment, and telecommunications. They facilitate global communication through the Internet and
+                empower individuals with tools for creativity and productivity.</p>
+
+        </main>
+
+      
+        <footer>
+            <div class="footer-links">
+                <a href="#">Privacy policy</a>
+                <a href="#">About Wikipedia</a>
+                <a href="#">Terms of Use</a>
+            </div>
+            <p>This page was last edited on 14 February 2026, at 13:04 (UTC).</p>
+        </footer>
+    </div>
+</body>
+
+</html>
